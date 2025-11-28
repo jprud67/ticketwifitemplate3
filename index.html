@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TicketWiFi - Plateforme SaaS de Monétisation WiFi</title>
+    <meta name="description" content="Automatisez la vente de vos tickets WiFi via les plateformes de paiement mobile africaines. Solution complète pour hotels, restaurants et espaces de coworking.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="fas fa-wifi me-2"></i>TicketWiFi
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#accueil">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fonctionnalites">Fonctionnalités</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tarifs">Tarifs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="navbar-nav">
+                    <a class="btn btn-outline-primary me-2" href="pages/login.html">
+                        <i class="fas fa-sign-in-alt me-1"></i>Connexion
+                    </a>
+                    <a class="btn btn-primary" href="pages/register.html">
+                        <i class="fas fa-user-plus me-1"></i>Inscription
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-section bg-gradient-primary text-white py-5" style="margin-top: 76px;">
+        <div class="container py-5">
+            <div class="row align-items-center min-vh-75">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">
+                        Bienvenu sur <span class="text-warning">TICKETWIFI</span>
+                    </h1>
+                    <p class="lead mb-4">
+                        Automatisez la vente de vos tickets WiFi via les plateformes de paiement mobile africaines. 
+                        Solution complète pour hotels, restaurants et espaces de coworking.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3">
+                        <a href="pages/register.html" class="btn btn-warning btn-lg">
+                            <i class="fas fa-rocket me-2"></i>Commencer Maintenant
+                        </a>
+                        <a href="#fonctionnalites" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-play me-2"></i>Comment ça marche ?
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="row mt-5">
+                        <div class="col-4 text-center">
+                            <div class="text-warning">
+                                <h3 class="fw-bold mb-0">1000+</h3>
+                                <small>Utilisateurs actifs</small>
+                            </div>
+                        </div>
+                        <div class="col-4 text-center">
+                            <div class="text-warning">
+                                <h3 class="fw-bold mb-0">50K+</h3>
+                                <small>Tickets vendus</small>
+                            </div>
+                        </div>
+                        <div class="col-4 text-center">
+                            <div class="text-warning">
+                                <h3 class="fw-bold mb-0">99%</h3>
+                                <small>Satisfaction client</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 text-center">
+                    <!-- Hero Image/Animation -->
+                    <div class="position-relative">
+                        <div class="hero-animation">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                             alt="TicketWiFi - Plateforme de monétisation WiFi" 
+                             class="img-fluid rounded shadow-lg">
+                        
+                        <!-- Floating Elements -->
+                        <div class="floating-card position-absolute top-0 start-0 bg-white p-3 rounded shadow" style="transform: translate(-50%, -50%);">
+                            <i class="fas fa-wifi text-primary fs-4"></i>
+                            <small class="d-block text-muted">Connexion WiFi</small>
+                        </div>
+                        
+                        <div class="floating-card position-absolute top-0 end-0 bg-white p-3 rounded shadow" style="transform: translate(50%, -50%);">
+                            <i class="fas fa-credit-card text-success fs-4"></i>
+                            <small class="d-block text-muted">Paiement sécurisé</small>
+                        </div>
+                        
+                        <div class="floating-card position-absolute bottom-0 start-50 bg-white p-3 rounded shadow" style="transform: translate(-50%, 50%);">
+                            <i class="fas fa-chart-line text-info fs-4"></i>
+                            <small class="d-block text-muted">Analytics temps réel</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Animated Background Elements -->
+        <div class="hero-bg-elements position-absolute top-0 start-0 w-100 h-100 overflow-hidden">
+            <div class="floating-circle bg-white opacity-10 position-absolute" style="width: 200px; height: 200px; border-radius: 50%; top: 10%; left: 10%; animation: float 6s ease-in-out infinite;"></div>
+            <div class="floating-circle bg-white opacity-10 position-absolute" style="width: 150px; height: 150px; border-radius: 50%; top: 60%; right: 10%; animation: float 8s ease-in-out infinite reverse;"></div>
+            <div class="floating-circle bg-white opacity-10 position-absolute" style="width: 100px; height: 100px; border-radius: 50%; bottom: 20%; left: 20%; animation: float 7s ease-in-out infinite;"></div>
+        </div>
+    </section>
+
+    <!-- Fonctionnalités -->
+    <section id="fonctionnalites" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-3">
+                    Fonctionnalités Principales
+                </h2>
+                <p class="lead text-muted">
+                    Découvrez toutes les fonctionnalités qui font de TicketWiFi la solution idéale pour monétiser votre WiFi
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-users fa-lg"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Gestion des Utilisateurs</h4>
+                            <p class="card-text text-muted">
+                                Inscription et authentification sécurisées avec profils utilisateurs avancés et gestion des permissions multi-niveaux.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-cogs fa-lg"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Configuration Avancée</h4>
+                            <p class="card-text text-muted">
+                                Gestion des zones WiFi, paramètres réseau personnalisables et tarification flexible selon les besoins.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-link fa-lg"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Intégration Technique</h4>
+                            <p class="card-text text-muted">
+                                API native Mikrotik, configuration automatique et portails captifs personnalisés pour une intégration transparente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-credit-card fa-lg"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Systèmes de Paiement</h4>
+                            <p class="card-text text-muted">
+                                Support des plateformes FLOOZ, TMONEY, ORANGE MONEY, MOMO et autres solutions de paiement mobile africaines.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-chart-bar fa-lg"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Analytics & Reporting</h4>
+                            <p class="card-text text-muted">
+                                Tableaux de bord en temps réel, rapports financiers détaillés et analyses de tendances pour optimiser vos revenus.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-shield-alt fa-lg"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Sécurité & Conformité</h4>
+                            <p class="card-text text-muted">
+                                Chiffrement SSL, authentification forte et conformité RGPD pour protéger vos données et celles de vos clients.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Méthodes de paiement -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-3">
+                    Méthodes de Paiement Supportées
+                </h2>
+                <p class="lead text-muted">
+                    Intégration directe avec les principales plateformes de paiement mobile africaines
+                </p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="payment-method text-center p-3 bg-white rounded shadow-sm">
+                        <img src="https://via.placeholder.com/100x50/ff6b35/ffffff?text=FLOOZ" alt="FLOOZ" class="img-fluid mb-2">
+                        <h6 class="mb-0">FLOOZ</h6>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="payment-method text-center p-3 bg-white rounded shadow-sm">
+                        <img src="https://via.placeholder.com/100x50/0066cc/ffffff?text=TMONEY" alt="TMONEY" class="img-fluid mb-2">
+                        <h6 class="mb-0">TMONEY</h6>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="payment-method text-center p-3 bg-white rounded shadow-sm">
+                        <img src="https://via.placeholder.com/100x50/ff6900/ffffff?text=OM" alt="Orange Money" class="img-fluid mb-2">
+                        <h6 class="mb-0">Orange Money</h6>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="payment-method text-center p-3 bg-white rounded shadow-sm">
+                        <img src="https://via.placeholder.com/100x50/00d924/ffffff?text=MOMO" alt="MOMO" class="img-fluid mb-2">
+                        <h6 class="mb-0">MOMO</h6>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="payment-method text-center p-3 bg-white rounded shadow-sm">
+                        <img src="https://via.placeholder.com/100x50/8b5cf6/ffffff?text=WAVE" alt="WAVE" class="img-fluid mb-2">
+                        <h6 class="mb-0">WAVE</h6>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="payment-method text-center p-3 bg-white rounded shadow-sm">
+                        <img src="https://via.placeholder.com/100x50/1da1f2/ffffff?text=M-MONEY" alt="Moov Money" class="img-fluid mb-2">
+                        <h6 class="mb-0">Moov Money</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarifs -->
+    <section id="tarifs" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-dark mb-3">
+                    Plans et Tarification
+                </h2>
+                <p class="lead text-muted">
+                    Choisissez le plan qui correspond à vos besoins et commencez à monétiser votre WiFi dès aujourd'hui
+                </p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <!-- Plan Standard -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <h4 class="card-title mb-3">Standard</h4>
+                            <div class="mb-4">
+                                <span class="display-4 fw-bold text-primary">0%</span>
+                                <span class="text-muted">commission</span>
+                            </div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Jusqu'à 3 routeurs</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Support des paiements mobile</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Tableau de bord basique</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Support email</li>
+                            </ul>
+                            <a href="pages/register.html" class="btn btn-outline-primary w-100">Commencer Gratuitement</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Plan Pro -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm position-relative">
+                        <div class="position-absolute top-0 start-50 translate-middle">
+                            <span class="badge bg-primary px-3 py-2">Populaire</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="card-title mb-3">Pro</h4>
+                            <div class="mb-4">
+                                <span class="display-4 fw-bold text-primary">3%</span>
+                                <span class="text-muted">commission</span>
+                            </div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Jusqu'à 10 routeurs</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Tous les paiements mobiles</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Analytics avancées</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Portails personnalisés</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Support prioritaire</li>
+                            </ul>
+                            <a href="pages/register.html" class="btn btn-primary w-100">Choisir Pro</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Plan Business -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <h4 class="card-title mb-3">Business</h4>
+                            <div class="mb-4">
+                                <span class="display-4 fw-bold text-primary">1%</span>
+                                <span class="text-muted">commission</span>
+                            </div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Routeurs illimités</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>API complète</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Analytics personnalisées</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Marque blanche</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Support dédié 24/7</li>
+                            </ul>
+                            <a href="pages/register.html" class="btn btn-outline-primary w-100">Contacter Sales</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold mb-3">
+                Prêt à commencer ?
+            </h2>
+            <p class="lead mb-4">
+                Rejoignez des milliers d'établissements qui font déjà confiance à TicketWiFi pour monétiser leur WiFi
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                <a href="pages/register.html" class="btn btn-warning btn-lg">
+                    <i class="fas fa-rocket me-2"></i>Démarrer Maintenant
+                </a>
+                <a href="pages/login.html" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-sign-in-alt me-2"></i>Se Connecter
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-wifi me-2 text-primary"></i>TicketWiFi
+                    </h5>
+                    <p class="text-muted">
+                        La plateforme de référence pour la monétisation des réseaux WiFi en Afrique.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted hover:text-primary">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-muted hover:text-primary">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-muted hover:text-primary">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-muted hover:text-primary">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Produit</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#fonctionnalites" class="text-muted text-decoration-none">Fonctionnalités</a></li>
+                        <li class="mb-2"><a href="#tarifs" class="text-muted text-decoration-none">Tarifs</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">API</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Intégrations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Ressources</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Documentation</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Guides</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Tutoriels</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Entreprise</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">À propos</a></li>
+                        <li class="mb-2"><a href="#contact" class="text-muted text-decoration-none">Contact</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Blog</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Carrières</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="mb-3">Légal</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Confidentialité</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Conditions</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Sécurité</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Conformité</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-muted">
+                        © 2025 TicketWiFi. Tous droits réservés. Développé par Prudence ASSOGBA.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0 text-muted">
+                        Version 1.0.0 | 
+                        <a href="#" class="text-muted text-decoration-none">Mentions légales</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Custom JavaScript pour la landing page -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling pour les ancres
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Animation d'apparition au scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observer tous les éléments avec animation
+            document.querySelectorAll('.card, .payment-method').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

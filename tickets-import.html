@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import de Tickets - TicketWiFi</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-logo">
+                    <i class="fas fa-wifi me-2"></i>TicketWiFi
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Tableau De Bord</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="tutorials.html" class="nav-link">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Tutoriels d'intégration</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="routers.html" class="nav-link">
+                        <i class="fas fa-router"></i>
+                        <span>Routeurs</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="rates.html" class="nav-link">
+                        <i class="fas fa-tags"></i>
+                        <span>Tarifs</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="tickets-import.html" class="nav-link active">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>Tickets</span>
+                        <i class="fas fa-chevron-down ms-auto"></i>
+                    </a>
+                    <div class="nav-submenu ps-3">
+                        <a href="tickets-import.html" class="nav-sublink active">
+                            <i class="fas fa-upload me-2"></i>Importer tickets
+                        </a>
+                        <a href="tickets.html" class="nav-sublink">
+                            <i class="fas fa-list me-2"></i>Mes tickets
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="sales.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Ventes</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="withdrawals.html" class="nav-link">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Retraits</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Contenu Principal -->
+        <main class="main-content">
+            <header class="content-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-secondary me-3" id="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                            <li class="breadcrumb-item"><a href="tickets.html">Tickets</a></li>
+                            <li class="breadcrumb-item active">Importer tickets</li>
+                        </ol>
+                    </nav>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-secondary" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+                            <img src="https://via.placeholder.com/32x32/22c55e/ffffff?text=JD" alt="Avatar" class="rounded-circle" width="32" height="32">
+                            <span class="d-none d-sm-inline">John Doe</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">John Doe</h6></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Mon Profil</a></li>
+                            <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog me-2"></i>Paramètres</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn"><i class="fas fa-sign-out-alt me-2"></i>Déconnexion</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="content-body">
+                <!-- Header de la page -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Importer des Tickets</h1>
+                        <p class="text-muted mb-0">Importez vos tickets en masse depuis un fichier CSV</p>
+                    </div>
+                </div>
+                
+                <!-- Formulaire d'import -->
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-upload me-2"></i>Configuration de l'import
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="import-form">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="import-tarif" class="form-label">Tarif *</label>
+                                                <select class="form-control" id="import-tarif" name="tarif" required>
+                                                    <option value="">Sélectionnez un tarif</option>
+                                                    <option value="wifi-1h">Acces WiFi 1 heure - 500 XOF</option>
+                                                    <option value="wifi-2h">Acces WiFi 2 heures - 800 XOF</option>
+                                                    <option value="wifi-day">Acces WiFi 1 jour - 2000 XOF</option>
+                                                    <option value="wifi-week">Acces WiFi 1 semaine - 10000 XOF</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="import-type" class="form-label">Type *</label>
+                                                <select class="form-control" id="import-type" name="type" required>
+                                                    <option value="USERNAME & PASS" selected>USERNAME & PASS</option>
+                                                    <option value="VOUCHER">VOUCHER</option>
+                                                    <option value="PIN_CODE">PIN CODE</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="import-generator" class="form-label">Généré avec *</label>
+                                                <select class="form-control" id="import-generator" name="generator" required>
+                                                    <option value="MIKMON" selected>MIKMON</option>
+                                                    <option value="MANUAL">MANUEL</option>
+                                                    <option value="BULK">BULK</option>
+                                                    <option value="SCRIPT">SCRIPT</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label for="import-file" class="form-label">Fichier CSV *</label>
+                                                <div class="file-upload-area" id="file-upload-area">
+                                                    <input type="file" class="form-control" id="import-file" name="file" 
+                                                           accept=".csv" required style="display: none;">
+                                                    <div class="text-center py-4">
+                                                        <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                                        <h5>Glissez-déposez votre fichier CSV ici</h5>
+                                                        <p class="text-muted mb-3">ou cliquez pour sélectionner un fichier</p>
+                                                        <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('import-file').click()">
+                                                            <i class="fas fa-folder-open me-2"></i>Choisir un fichier
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <small class="text-muted">
+                                                    Format accepté: CSV avec les colonnes Username et Password
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="alert alert-info">
+                                        <h6><i class="fas fa-info-circle me-2"></i>Format du fichier CSV</h6>
+                                        <p class="mb-2">Votre fichier CSV doit contenir au minimum les colonnes suivantes:</p>
+                                        <ul class="mb-0">
+                                            <li><strong>Username:</strong> Nom d'utilisateur pour le ticket</li>
+                                            <li><strong>Password:</strong> Mot de passe associé</li>
+                                            <li><strong>Expiry:</strong> Date d'expiration (optionnel)</li>
+                                        </ul>
+                                        <div class="mt-2">
+                                            <a href="#" class="btn btn-sm btn-outline-primary" onclick="downloadTemplate()">
+                                                <i class="fas fa-download me-1"></i>Télécharger le modèle
+                                            </a>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-tasks me-2"></i>Actions
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <button type="button" class="btn btn-primary w-100 mb-3" onclick="importTickets()" id="import-btn">
+                                    <i class="fas fa-upload me-2"></i>Importer
+                                </button>
+                                
+                                <div class="alert alert-warning">
+                                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Important</h6>
+                                    <ul class="mb-0 small">
+                                        <li>Vérifiez le format de votre fichier</li>
+                                        <li>Les doublons seront ignorés</li>
+                                        <li>L'import peut prendre plusieurs minutes</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-history me-2"></i>Historique
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="text-center text-muted py-3">
+                                    <i class="fas fa-clock fa-2x mb-2"></i>
+                                    <p class="mb-0">Aucun import récent</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de confirmation d'import -->
+    <div class="modal fade" id="confirmImportModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-question-circle me-2"></i>Confirmer l'import
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="import-summary">
+                        <p>Êtes-vous sûr de vouloir importer ces tickets ?</p>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center py-3">
+                                        <div class="h4 text-primary mb-1" id="ticket-count">0</div>
+                                        <small class="text-muted">Tickets à importer</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center py-3">
+                                        <div class="h4 text-success mb-1" id="estimated-value">0 XOF</div>
+                                        <small class="text-muted">Valeur estimée</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmImport()" id="confirm-import-btn">
+                        <i class="fas fa-check me-2"></i>Confirmer l'import
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de progression -->
+    <div class="modal fade" id="importProgressModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-upload me-2"></i>Import en cours...
+                    </h5>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Chargement...</span>
+                        </div>
+                    </div>
+                    <div class="progress mb-3">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             role="progressbar" style="width: 0%" id="import-progress"></div>
+                    </div>
+                    <div id="import-status" class="text-center text-muted">
+                        Préparation de l'import...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    
+    <style>
+        .file-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .file-upload-area:hover {
+            border-color: #22c55e;
+            background-color: #f8f9fa;
+        }
+        
+        .file-upload-area.dragover {
+            border-color: #22c55e;
+            background-color: #e8f5e8;
+        }
+        
+        .nav-submenu {
+            padding-left: 1rem;
+        }
+        
+        .nav-sublink {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: #6b7280;
+            text-decoration: none;
+            border-radius: 0.375rem;
+            transition: all 0.2s ease;
+            margin-bottom: 0.25rem;
+        }
+        
+        .nav-sublink:hover {
+            background-color: #f3f4f6;
+            color: #22c55e;
+        }
+        
+        .nav-sublink.active {
+            background-color: #22c55e;
+            color: white;
+        }
+    </style>
+    
+    <script>
+        let selectedFile = null;
+        
+        function downloadTemplate() {
+            // Création d'un fichier CSV modèle
+            const csvContent = "Username,Password,Expiry\nuser001,pass001,2025-12-31\nuser002,pass002,2025-12-31\nuser003,pass003,2025-12-31";
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'tickets_template.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            notifications.success('Modèle téléchargé!');
+        }
+        
+        function setupFileUpload() {
+            const fileInput = document.getElementById('import-file');
+            const uploadArea = document.getElementById('file-upload-area');
+            
+            // Click sur l'area pour ouvrir le sélecteur
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            // Drag & Drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileSelect(files[0]);
+                }
+            });
+            
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileSelect(e.target.files[0]);
+                }
+            });
+        }
+        
+        function handleFileSelect(file) {
+            if (!file.name.toLowerCase().endsWith('.csv')) {
+                notifications.error('Veuillez sélectionner un fichier CSV');
+                return;
+            }
+            
+            selectedFile = file;
+            updateUploadArea(file);
+            
+            // Lecture du fichier pour affichage du résumé
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result;
+                const lines = content.split('\n').filter(line => line.trim());
+                document.getElementById('ticket-count').textContent = Math.max(0, lines.length - 1);
+                
+                // Calcul approximatif de la valeur
+                const tarifSelect = document.getElementById('import-tarif');
+                const estimatedValue = calculateEstimatedValue(lines.length - 1);
+                document.getElementById('estimated-value').textContent = estimatedValue + ' XOF';
+            };
+            reader.readAsText(file);
+        }
+        
+        function updateUploadArea(file) {
+            const uploadArea = document.getElementById('file-upload-area');
+            uploadArea.innerHTML = `
+                <div class="text-center py-4">
+                    <i class="fas fa-file-csv fa-3x text-success mb-3"></i>
+                    <h5>${file.name}</h5>
+                    <p class="text-muted mb-3">Taille: ${(file.size / 1024).toFixed(2)} KB</p>
+                    <button type="button" class="btn btn-outline-danger" onclick="clearFileSelection()">
+                        <i class="fas fa-times me-2"></i>Supprimer
+                    </button>
+                </div>
+            `;
+        }
+        
+        function clearFileSelection() {
+            selectedFile = null;
+            document.getElementById('import-file').value = '';
+            setupFileUpload(); // Reset the upload area
+        }
+        
+        function calculateEstimatedValue(ticketCount) {
+            const tarifValue = {
+                'wifi-1h': 500,
+                'wifi-2h': 800,
+                'wifi-day': 2000,
+                'wifi-week': 10000
+            };
+            
+            const selectedTarif = document.getElementById('import-tarif').value;
+            return tarifValue[selectedTarif] ? tarifValue[selectedTarif] * ticketCount : 0;
+        }
+        
+        function importTickets() {
+            const form = document.getElementById('import-form');
+            const formData = new FormData(form);
+            
+            // Validation
+            if (!formData.get('tarif') || !formData.get('type') || !formData.get('generator') || !selectedFile) {
+                notifications.warning('Veuillez remplir tous les champs requis et sélectionner un fichier');
+                return;
+            }
+            
+            // Afficher le modal de confirmation
+            const modal = new bootstrap.Modal(document.getElementById('confirmImportModal'));
+            modal.show();
+        }
+        
+        function confirmImport() {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('confirmImportModal'));
+            modal.hide();
+            
+            // Afficher le modal de progression
+            const progressModal = new bootstrap.Modal(document.getElementById('importProgressModal'));
+            progressModal.show();
+            
+            // Simulation de l'import
+            simulateImport();
+        }
+        
+        function simulateImport() {
+            const progressBar = document.getElementById('import-progress');
+            const statusText = document.getElementById('import-status');
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                
+                progressBar.style.width = progress + '%';
+                progressBar.setAttribute('aria-valuenow', progress);
+                
+                if (progress < 25) {
+                    statusText.textContent = 'Validation du fichier...';
+                } else if (progress < 50) {
+                    statusText.textContent = 'Analyse des données...';
+                } else if (progress < 75) {
+                    statusText.textContent = 'Import en cours...';
+                } else if (progress < 100) {
+                    statusText.textContent = 'Finalisation...';
+                } else {
+                    clearInterval(interval);
+                    statusText.textContent = 'Import terminé avec succès!';
+                    
+                    setTimeout(() => {
+                        bootstrap.Modal.getInstance(document.getElementById('importProgressModal')).hide();
+                        notifications.success('Import terminé avec succès!');
+                        clearFileSelection();
+                    }, 2000);
+                }
+            }, 200);
+        }
+        
+        // Configuration des événements
+        document.addEventListener('DOMContentLoaded', function() {
+            setupFileUpload();
+            
+            // Mise à jour de la valeur estimée quand le tarif change
+            document.getElementById('import-tarif').addEventListener('change', function() {
+                if (selectedFile) {
+                    const ticketCount = parseInt(document.getElementById('ticket-count').textContent) || 0;
+                    document.getElementById('estimated-value').textContent = 
+                        calculateEstimatedValue(ticketCount) + ' XOF';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

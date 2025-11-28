@@ -1,0 +1,333 @@
+# TICKETWIFI - Template
+# Fichiers et dossiers à ignorer par Git
+# Auteur: Prudence ASSOGBA
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Dependency directories
+node_modules/
+bower_components/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# PHP
+/vendor/
+/var/
+/bin/console
+/composer.phar
+
+# Symfony
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/cache/
+/var/log/
+/var/tmp/
+/vendor/
+/web/bundles/
+/app/config/parameters.yml
+
+# Webpack Encore
+/public/build/
+node_modules/
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# IDE and Editors
+/.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+out/
+/public/js/
+/public/css/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+
+# Uploads
+/uploads/
+/public/uploads/
+
+# Cache
+.cache/
+var/cache/
+/var/sessions/
+
+# Assets
+public/assets/
+public/images/generated/
+
+# SSL certificates
+*.pem
+*.key
+*.crt
+*.csr
+
+# Logs files
+*.log
+logs/
+log/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Large files (> 10MB)
+*.mov
+*.mp4
+*.avi
+*.mkv
+*.wmv
+*.flv
+*.wav
+*.mp3
+*.flac
+*.aac
+
+# Package files
+*.deb
+*.rpm
+*.pkg
+*.dmg
+*.exe
+*.msi
+
+# Documentation builds
+docs/_build/
+site/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# pip-tools
+requirements.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# profiling data
+.prof
+
+# Local History for Visual Studio Code
+.history/
+
+# Backup files
+*.backup
+*.bak
+*.old
+
+# Compiled source
+*.o
+*.so
+*.exe
+*.dll
+*.dylib
+
+# Compiled Python
+*.pyc
+*.pyo
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.metadata
+.project
+.pydevproject
+.settings/
+.classpath
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Notepad++
+*.npp
+
+# TextMate
+*.tmBundle
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Kate
+*.kate-swp
+
+# nano
+*.swp
+
+# Archives (cont.)
+*.a
+*.ar
+*.cab
+*.cabinet
+*.pkg
+*.rpm
+*.deb
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.sit
+*.sea
+*.7z
+*.zip
+
+# Fonts
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.eot
+
+# Documents
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+
+# Design files
+*.sketch
+*.fig
+*.xd
+*.psd
+
+# 3D models
+*.blend
+*.obj
+*.fbx
+*.3ds
+*.max
+*.may
+
+# Configuration files (if any)
+config.local.php
+local.config.php
+
+# Test files
+tests/coverage/
+.phpunit.result.cache
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Kubernetes
+*.kubeconfig

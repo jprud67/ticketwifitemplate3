@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Tarifs - TicketWiFi</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Reprendre la sidebar du dashboard -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-logo">
+                    <i class="fas fa-wifi me-2"></i>TicketWiFi
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Tableau De Bord</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="tutorials.html" class="nav-link">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Tutoriels d'intégration</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="routers.html" class="nav-link">
+                        <i class="fas fa-router"></i>
+                        <span>Routeurs</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="rates.html" class="nav-link active">
+                        <i class="fas fa-tags"></i>
+                        <span>Tarifs</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="tickets.html" class="nav-link">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>Tickets</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="sales.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Ventes</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="withdrawals.html" class="nav-link">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Retraits</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Contenu Principal -->
+        <main class="main-content">
+            <header class="content-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-secondary me-3" id="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="dashboard.html">Accueil</a></li>
+                            <li class="breadcrumb-item"><a href="rates.html">Tarifs</a></li>
+                            <li class="breadcrumb-item active">Mes Tarifs</li>
+                        </ol>
+                    </nav>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-secondary" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+                            <img src="https://via.placeholder.com/32x32/22c55e/ffffff?text=JD" alt="Avatar" class="rounded-circle" width="32" height="32">
+                            <span class="d-none d-sm-inline">John Doe</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">John Doe</h6></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Mon Profil</a></li>
+                            <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog me-2"></i>Paramètres</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn"><i class="fas fa-sign-out-alt me-2"></i>Déconnexion</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="content-body">
+                <!-- Header de la page -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Mes Tarifs</h1>
+                        <p class="text-muted mb-0">Gérez vos plans tarifaires et configurations</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="showAddRateModal()">
+                        <i class="fas fa-plus me-2"></i>Ajouter nouveau
+                    </button>
+                </div>
+                
+                <!-- Table des tarifs -->
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Contrôles de recherche et d'affichage -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label for="entries-count" class="text-sm">Show</label>
+                                    <select class="form-select form-select-sm" id="entries-count" style="width: auto;">
+                                        <option value="10" selected>10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                    </select>
+                                    <span class="text-sm">entries</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <div class="d-inline-flex">
+                                    <input type="text" class="form-control form-control-sm" id="search-input" placeholder="Search:">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Table -->
+                        <div class="table-responsive">
+                            <table class="table data-table" id="rates-table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <a href="#" class="text-decoration-none text-dark" data-sort="designation">
+                                                DÉSIGNATION <i class="fas fa-sort"></i>
+                                            </a>
+                                        </th>
+                                        <th>
+                                            <a href="#" class="text-decoration-none text-dark" data-sort="price">
+                                                PRIX <i class="fas fa-sort"></i>
+                                            </a>
+                                        </th>
+                                        <th>
+                                            <a href="#" class="text-decoration-none text-dark" data-sort="router">
+                                                ROUTEUR <i class="fas fa-sort"></i>
+                                            </a>
+                                        </th>
+                                        <th>
+                                            <a href="#" class="text-decoration-none text-dark" data-sort="stock">
+                                                STOCK <i class="fas fa-sort"></i>
+                                            </a>
+                                        </th>
+                                        <th>
+                                            <a href="#" class="text-decoration-none text-dark" data-sort="code">
+                                                CODE TARIF <i class="fas fa-sort"></i>
+                                            </a>
+                                        </th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rates-table-body">
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted">
+                                            No data available in table
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="text-sm text-muted">
+                                Showing 0 to 0 of 0 entries
+                            </div>
+                            <nav>
+                                <ul class="pagination pagination-sm mb-0">
+                                    <li class="page-item disabled">
+                                        <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                    </li>
+                                    <li class="page-item active">
+                                        <a class="page-link" href="#">1</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="#">Next</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal d'ajout de tarif -->
+    <div class="modal fade" id="addRateModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus me-2"></i>Ajouter un nouveau tarif
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-rate-form">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label for="rate-designation" class="form-label">Désignation *</label>
+                                    <input type="text" class="form-control" id="rate-designation" name="designation" 
+                                           placeholder="Ex: Accès WiFi 1 heure" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="rate-price" class="form-label">Prix (XOF) *</label>
+                                    <input type="number" class="form-control" id="rate-price" name="price" 
+                                           min="100" step="50" placeholder="500" required>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="rate-router" class="form-label">Routeur associé *</label>
+                                    <select class="form-control" id="rate-router" name="router" required>
+                                        <option value="">Sélectionnez un routeur</option>
+                                        <option value="router-1">Routeur Principal - 192.168.1.1</option>
+                                        <option value="router-2">Routeur Salon - 192.168.1.2</option>
+                                        <option value="router-3">Routeur Bureau - 192.168.1.3</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="rate-code" class="form-label">Code tarif *</label>
+                                    <input type="text" class="form-control" id="rate-code" name="code" 
+                                           placeholder="Ex: WIFI1H" required>
+                                    <small class="text-muted">Code unique pour identifier le tarif</small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="rate-duration" class="form-label">Durée (minutes)</label>
+                                    <input type="number" class="form-control" id="rate-duration" name="duration" 
+                                           min="1" placeholder="60">
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="rate-data-limit" class="form-label">Limite de données (MB)</label>
+                                    <input type="number" class="form-control" id="rate-data-limit" name="dataLimit" 
+                                           min="0" placeholder="Illimité">
+                                    <small class="text-muted">Laissez vide pour illimité</small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="rate-description" class="form-label">Description</label>
+                                    <textarea class="form-control" id="rate-description" name="description" 
+                                              rows="3" placeholder="Description détaillée du tarif..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="rate-initial-stock" class="form-label">Stock initial</label>
+                                    <input type="number" class="form-control" id="rate-initial-stock" name="initialStock" 
+                                           min="0" value="100">
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="rate-status" class="form-label">Statut</label>
+                                    <select class="form-control" id="rate-status" name="status">
+                                        <option value="active" selected>Actif</option>
+                                        <option value="inactive">Inactif</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" onclick="saveRate()">
+                        <i class="fas fa-save me-2"></i>Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+        function showAddRateModal() {
+            const modal = new bootstrap.Modal(document.getElementById('addRateModal'));
+            modal.show();
+        }
+        
+        async function saveRate() {
+            const form = document.getElementById('add-rate-form');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            try {
+                // Validation
+                if (!data.designation || !data.price || !data.router || !data.code) {
+                    notifications.warning('Veuillez remplir tous les champs requis');
+                    return;
+                }
+                
+                // Validation du prix
+                if (parseFloat(data.price) < 100) {
+                    document.getElementById('rate-price').classList.add('is-invalid');
+                    notifications.warning('Le prix minimum est de 100 XOF');
+                    return;
+                }
+                
+                // Validation du code (alphanumeric uniquement)
+                const codeRegex = /^[A-Z0-9]+$/;
+                if (!codeRegex.test(data.code)) {
+                    document.getElementById('rate-code').classList.add('is-invalid');
+                    notifications.warning('Le code tarif doit contenir uniquement des lettres majuscules et chiffres');
+                    return;
+                }
+                
+                // Simulation de création
+                notifications.info('Création du tarif en cours...');
+                
+                setTimeout(() => {
+                    notifications.success('Tarif créé avec succès!');
+                    bootstrap.Modal.getInstance(document.getElementById('addRateModal')).hide();
+                    form.reset();
+                }, 2000);
+                
+            } catch (error) {
+                notifications.error('Erreur lors de la création: ' + error.message);
+            }
+        }
+        
+        // Configuration des événements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Génération automatique du code tarif
+            const designationInput = document.getElementById('rate-designation');
+            const codeInput = document.getElementById('rate-code');
+            
+            if (designationInput && codeInput) {
+                designationInput.addEventListener('input', function() {
+                    if (!codeInput.dataset.userModified) {
+                        const code = this.value
+                            .toUpperCase()
+                            .replace(/[^A-Z0-9]/g, '')
+                            .substring(0, 10);
+                        codeInput.value = code;
+                    }
+                });
+                
+                codeInput.addEventListener('input', function() {
+                    this.dataset.userModified = true;
+                    this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+                });
+            }
+            
+            // Gestion de la recherche
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', Utils.debounce(function() {
+                    console.log('Recherche tarifs:', this.value);
+                }, 300));
+            }
+            
+            // Gestion du tri
+            document.querySelectorAll('th a[data-sort]').forEach(header => {
+                header.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const sortField = this.dataset.sort;
+                    const isAsc = !this.classList.contains('sort-asc');
+                    
+                    // Reset
+                    document.querySelectorAll('th a[data-sort]').forEach(h => {
+                        h.classList.remove('sort-asc', 'sort-desc');
+                        h.querySelector('i').className = 'fas fa-sort';
+                    });
+                    
+                    // Apply sort
+                    this.classList.add(isAsc ? 'sort-asc' : 'sort-desc');
+                    this.querySelector('i').className = isAsc ? 'fas fa-sort-up' : 'fas fa-sort-down';
+                    
+                    notifications.info(`Tri par ${sortField} (${isAsc ? 'croissant' : 'décroissant'})`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
